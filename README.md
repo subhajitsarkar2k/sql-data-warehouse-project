@@ -1,41 +1,88 @@
-# Data Warehousing and Analytics Project
+# Data Warehousing and Analytics Project 🚀
 
-Welcome to the **Data Warehouse and Analytics Project** repository! 🚀  
-This project demonstrates a comprehensive data warehousing and analytics solution, from building a data warehouse to generating actionable insights. Designed as a portfolio project, it highlights industry best practices in data engineering and analytics.
+Welcome to my **SQL Server Data Warehouse Project**! This repository showcases the development of a modern data warehouse using SQL Server, following a structured Medallion Architecture. The project focuses on consolidating CRM and ERP data through an end-to-end ETL pipeline, transforming raw data into clean, integrated, and analysis-ready datasets.
 
 ---
+
 ## Project Requirements
 
-### Building the Data Warehouse (Data Engineering)
+### 1. Building the Data Warehouse (Data Engineering)
 
-#### Objective
-Develop a modern data warehouse using SQL Server to consolidate sales data, enabling analytical reporting and informed decision-making.
+**Objective**
 
-#### Specifications
-- **Data Sources** : Import data from source systems (ERP and CRM) provided as CSV files.
-- **Data Quality** : Cleanse and resolve data quality issues prior to analysis.
-- **Integration** : Combine both sources into a single, user-friendly data model designed for analytical queries.
-- **Scope** : Focus on the latest dataset only; historization of data is not required.
-- **Documentation** : Provide clear documentation of the data model to support both business stakeholders and analytics teams.
+Develop a modern data warehouse using SQL Server to consolidate sales data from multiple source systems (ERP and CRM), providing a structured foundation for analytical reporting and informed decision-making.
+
+**Specifications**
+
+- **Data Sources:** Import data from ERP and CRM source systems provided as CSV files.
+- **Data Quality:** Cleanse and resolve data quality issues through data cleaning, standardization, and transformation.
+- **Integration:** Combine data from both source systems into a single, user-friendly data model designed for analytical queries.
+- **Data Modeling:** Develop a business-oriented data model using a Star Schema consisting of fact and dimension views.
+- **Scope:** Focus on the latest dataset only; historization of data is not required.
+- **Documentation:** Provide clear documentation of the data architecture, data flow, and data catalog to support business stakeholders and analytics teams.
+
+### 2. Future Scope – BI & Analytics
+
+**Objective**
+
+The Gold Layer provides analysis-ready datasets that can be used for future analytical and reporting purposes.
+
+Potential analytical areas include:
+
+- **Customer Behavior:** Understanding customer demographics and purchasing patterns.
+- **Product Performance:** Evaluating product sales and category performance.
+- **Sales Trends:** Identifying sales patterns and revenue trends.
+
+SQL-based analytics, BI dashboards, and other analytical applications are outside the scope of the current implementation.
 
 ---
 
-### BI : Analytics & Reporting (Data Analytics)
+## Data Architecture
 
-#### Objective
-Develop SQL-based analytics to deliver detailed insights into:
-- **Customer Behavior**
-- **Product Performance**
-- **Sales Trends**
+The project follows a **Medallion Architecture**, consisting of three layers: Bronze, Silver, and Gold.
 
-These insights empower stakeholders with key business metrics, enabling strategic decision-making.
+### Bronze Layer – Raw Data
+- Stores raw data directly from CRM and ERP CSV files.
+- No transformations are applied.
+- Uses batch processing with a full-load strategy (Truncate & Insert).
+
+### Silver Layer – Cleansed & Standardized Data
+- Cleans and standardizes data from the Bronze Layer.
+- Handles duplicates, missing values, and inconsistent data.
+- Applies data transformations and integrates information from different source systems.
+
+### Gold Layer – Business-Ready Data
+- Contains business-oriented, analysis-ready datasets.
+- Implements a Star Schema using fact and dimension views.
+- Includes `fact_sales`, `dim_customers`, and `dim_products`.
+- Provides a foundation for future analytical applications.
+
+### Architecture Diagram
+
+The architecture diagram illustrates the overall warehouse structure and the flow of data across the three layers.
+
+**Tools:** Microsoft SQL Server, T-SQL, Docker, Azure Data Studio, and Ubuntu Linux.
+
+---
+
+## Project Resources
+
+- **GitHub Repository:** https://github.com/subhajitsarkar2k/sql-data-warehouse-project
+- **Notion Workspace:** [Project Roadmap & Tasks](https://app.notion.com/p/Data-Warehouse-Project-3ad11f05d3eb80be9e84cb732b5753aa?source=copy_link)
+- **Data Architecture Diagram:** [View on draw.io](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&viewer-ui=modern&highlight=0000ff&edit=_blank&layers=1&nav=1&title=project%201%20diagram.drawio&dark=auto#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)
+
+---
+
+## About Me
+
+Hi, I'm Subhajit Sarkar, a B.Tech graduate in Computer Science and Engineering with an interest in data engineering, SQL, and data analytics.
+
+I enjoy learning new technologies and applying my knowledge to practical projects. Through this project, I explored the process of building a SQL Server data warehouse, working with data ingestion, transformation, data quality, and dimensional modelling.
+
+I'm continuously developing my technical skills and looking forward to applying them to real-world data challenges.
 
 ---
 
 ## License
 
 This project is licensed under the [MIT License](LICENSE). You are free to use, modify, and share this project with proper attribution.
-
-## About Me
-
-Hi there! I'm **Subhajit Sarkar**. I'm a student with a passion to learn more about data and various technologies and on a mission to share knowledge and make data enjoyable and engaging!
